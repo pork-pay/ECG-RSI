@@ -25,6 +25,14 @@
   <a href="https://pork-pay.github.io/ECG-RSI/#evolution">Explore the interactive walkthrough →</a>
 </p>
 
+## Waveform generation demo
+
+[![Watch the English waveform generation demo](assets/waveform-rsi-demo-en.jpg)](https://pork-pay.github.io/ECG-RSI/#waveform-demo)
+
+[Watch the demo](https://pork-pay.github.io/ECG-RSI/#waveform-demo) · [Download MP4](https://pork-pay.github.io/ECG-RSI/assets/waveform-rsi-demo-en.mp4) · English · 76 seconds · 1080p
+
+ECG-RSI Studio demonstrates waveform generation, independent review, operator refinement and image-only blind reading. It refines waveforms and operators; the paper's model-evolution pipeline additionally includes targeted training.
+
 ## Results
 
 **Qwen3.5-35B-A3B · main results on seven external benchmarks · three rounds.**
@@ -76,3 +84,4 @@ Related project: [MedEvo](https://pork-pay.github.io/MedEvo/)
 ```
 
 </details>
+
