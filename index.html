@@ -46,7 +46,12 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><nav class="nav-wrap" aria-label="Main navigation">
   <a class="project-brand" href="#top"><img src="assets/ecg-rsi-mark.svg" alt="" width="71" height="52"><span>ECG-RSI</span></a>
-  <div class="nav-links"><a href="#evolution">Evolution</a><a href="#waveform-demo">Video</a><a href="#findings">Findings</a><a href="#resources">Resources</a></div>
+  <div class="nav-links">
+    <a href="#waveform-demo"><img class="ui-icon" src="assets/icons/clapper.svg" width="16" height="16" alt="">Demo</a>
+    <a href="#evolution"><img class="ui-icon" src="assets/icons/building_construction.svg" width="16" height="16" alt="">Method</a>
+    <a href="#findings"><img class="ui-icon" src="assets/icons/bar_chart.svg" width="16" height="16" alt="">Results</a>
+    <a href="#resources"><img class="ui-icon" src="assets/icons/open_file_folder.svg" width="16" height="16" alt="">Resources</a>
+  </div>
   <a class="nav-paper" href="https://arxiv.org/pdf/2610.17718">Paper ↗</a>
 </nav></header>
 <main id="main">
@@ -80,7 +85,7 @@
     <p class="author-note"><span class="note-entry"><b class="note-symbol">*</b> Equal contribution</span><span class="note-divider" aria-hidden="true">·</span><span class="note-entry"><b class="note-symbol">†</b> Corresponding author</span></p>
   <p class="correspondence">Correspondence: Lijun Wu · <a href="mailto:wlj554215@antgroup.com">wlj554215@antgroup.com</a></p>
   </section>
-    <p class="hero-idea">Advancing ECG reasoning through waveform-grounded self-improvement.</p>
+    <p class="hero-idea">ECG-RSI improves ECG reasoning by verifying edited waveforms and targeting the concepts a model gets wrong.</p>
     <div class="hero-links">
       <a href="https://arxiv.org/pdf/2610.17718"><img class="ui-icon" src="assets/icons/book-16.svg" width="16" height="16" alt="">Paper</a>
       <a href="#waveform-demo"><img class="ui-icon" src="assets/icons/clapper.svg" width="16" height="16" alt="">Watch demo</a>
@@ -88,9 +93,35 @@
     </div>
   </section>
 
-  <section class="container evolution-section" id="evolution" aria-label="Animated ECG-RSI mechanism">
+  <section class="container section recorded-demo" id="waveform-demo" aria-labelledby="waveform-demo-title">
+    <h2 class="section-title" id="waveform-demo-title"><img class="ui-icon" src="assets/icons/clapper.svg" width="24" height="24" alt="">Waveform generation demo</h2>
+    <p class="section-intro">This 76-second ECG-RSI Studio recording shows waveform generation, independent review, operator refinement, and blind reading from the ECG image alone.</p>
+    <video controls playsinline preload="metadata" poster="assets/waveform-rsi-demo-en.jpg" aria-label="English waveform generation RSI demonstration">
+      <source src="assets/waveform-rsi-demo-en.mp4" type="video/mp4">
+      <a href="assets/waveform-rsi-demo-en.mp4">Open the English demo video</a>.
+    </video>
+    <p class="demo-note">English captions · 1080p · Recorded case with model waiting time omitted.</p>
+  </section>
+
+  <section class="container section evolution-section" id="evolution" aria-labelledby="method-title">
+    <h2 class="section-title" id="method-title"><img class="ui-icon" src="assets/icons/building_construction.svg" width="24" height="24" alt="">How ECG-RSI works</h2>
+    <ol class="method-steps" role="list" aria-label="ECG-RSI training cycle">
+      <li>
+        <h3><img class="ui-icon" src="assets/icons/test_tube.svg" width="20" height="20" alt="">Generate and verify examples</h3>
+        <p>Edit source ECGs, remeasure the target change, and check that each answer follows from the signal. Failed checks guide generator repair.</p>
+      </li>
+      <li>
+        <h3><img class="ui-icon" src="assets/icons/dart.svg" width="20" height="20" alt="">Train on learner weaknesses</h3>
+        <p>Use development errors to propose training recipes. Train competing candidates from the same parent model.</p>
+      </li>
+      <li>
+        <h3><img class="ui-icon" src="assets/icons/ballot_box_with_check.svg" width="20" height="20" alt="">Select the next learner</h3>
+        <p>Compare candidates on a separate development set and carry the selected model into the next round.</p>
+      </li>
+    </ol>
+    <p class="evaluation-note"><img class="ui-icon" src="assets/icons/microscope.svg" width="16" height="16" alt=""><strong>Independent evaluation.</strong> Held-out ECG benchmarks measure how well the selected models generalize.</p>
     <div class="evolution-demo" id="ecg-demo" data-step="7" data-focus="evaluation">
-      <div class="demo-heading"><div><p class="eyebrow"><img class="ui-icon" src="assets/icons/dart.svg" width="14" height="14" alt="">ECG evidence → targeted supervision</p><h2 id="demo-title">Independent ECG evaluation</h2></div><div class="demo-phase"><span class="scene-kind">Schematic</span><span class="phase-count" id="phase-count">08 / 08</span></div></div>
+      <div class="demo-heading"><div><p class="eyebrow"><img class="ui-icon" src="assets/icons/film_strip.svg" width="14" height="14" alt="">Interactive walkthrough</p><h3 id="demo-title">Independent ECG evaluation</h3></div><div class="demo-phase"><span class="scene-kind">Schematic</span><span class="phase-count" id="phase-count">08 / 08</span></div></div>
       <div class="demo-network">
         <div class="signal-workbench">
           <p class="zone-heading">Signal construction / verification</p>
@@ -180,34 +211,22 @@
       <div class="animation-progress" role="progressbar" aria-label="Animation position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="animation-progress"></span></div>
     </div>
     <p class="demo-note">Schematic ECGs · feedback and selection use separate development sets.</p>
+    <details class="detail-block" id="method"><summary><img class="ui-icon" src="assets/icons/framed_picture.svg" width="16" height="16" alt="">Framework figure and recorded waveform example</summary><div class="detail-content"><figure><a href="assets/method.svg" target="_blank" rel="noopener"><img src="assets/method.svg" width="896" height="410" alt="ECG-RSI framework with construction and learner feedback loops" loading="lazy"></a><figcaption>Paper Fig. 1. Construction feedback repairs operators and prompts. Development feedback proposes recipes. A separate development set selects a model from same-parent candidates.</figcaption></figure><p>The appendix PR example requests 300 ms and remeasures 298 ms, with heart rate 74.6 bpm. It lengthens the PQ segment and compensates in the TP segment to preserve the RR interval. These values follow the paper’s automatic measurement convention.</p><figure><a href="assets/case-pr.png" target="_blank" rel="noopener"><img src="assets/case-pr.png" width="1844" height="1060" alt="Recorded PR-prolongation example from the paper" loading="lazy"></a><figcaption>Paper appendix, Case 1. Click to inspect the original and edited ECGs.</figcaption></figure></div></details>
   </section>
 
-
-
-  <section class="container findings-section" id="waveform-demo" aria-labelledby="waveform-demo-title">
-    <p class="eyebrow">ECG-RSI Studio · Recorded demonstration</p>
-    <h2 id="waveform-demo-title"><img class="ui-icon" src="assets/icons/clapper.svg" width="24" height="24" alt="">Waveform generation RSI</h2>
-    <p>A 76-second walkthrough of waveform generation, independent review, operator refinement and image-only blind reading. This demo iterates on waveforms and operators; the paper's model-evolution pipeline additionally includes targeted training.</p>
-    <video controls playsinline preload="metadata" poster="assets/waveform-rsi-demo-en.jpg" style="display:block;width:100%;height:auto;border-radius:16px;margin:24px 0;background:#f5f6fc" aria-label="English waveform generation RSI demonstration">
-      <source src="assets/waveform-rsi-demo-en.mp4" type="video/mp4">
-      <a href="assets/waveform-rsi-demo-en.mp4">Download the English demo video</a>.
-    </video>
-    <p class="demo-note">English captions · Background music · 1080p · Recorded case with model waiting time omitted. <a href="assets/waveform-rsi-demo-en.mp4">Download video ↗</a></p>
-  </section>
-
-  <section class="container findings-section" id="findings" aria-labelledby="findings-title">
-    <h2 id="findings-title"><img class="ui-icon" src="assets/icons/bar_chart.svg" width="24" height="24" alt="">Teaching choices and transfer</h2>
+  <section class="container section" id="findings" aria-labelledby="findings-title">
+    <h2 class="section-title" id="findings-title"><img class="ui-icon" src="assets/icons/bar_chart.svg" width="24" height="24" alt="">Results on seven external benchmarks</h2>
+    <div class="headline-results"><div><strong>+21.47<span>pp</span></strong><span>Mean QA accuracy</span></div><div><strong>+9.77<span>points</span></strong><span>Mean classification F1</span></div><p>Qwen3.5-35B-A3B · three rounds<br> Seven benchmarks · reported R-A trajectory</p></div>
     <div class="insights">
       <article class="teaching-insight"><h3><img class="ui-icon" src="assets/icons/pencil2.svg" width="18" height="18" alt="">The preferred intervention changes.</h3><div class="teaching-path"><div><span>R1</span><strong>Reinforce</strong></div><i aria-hidden="true">→</i><div><span>R2</span><strong>Contrast</strong></div><i aria-hidden="true">→</i><div><span>R3</span><strong>Contrast</strong></div></div><p>Development feedback proposes interventions; separate selection compares their utility.</p></article>
       <article class="transfer-insight"><h3><img class="ui-icon" src="assets/icons/microscope.svg" width="18" height="18" alt="">External gains diminish.</h3><div class="gain-bars" aria-label="Successive external S7 gains: R1 13.07, R2 3.01, R3 0.38 points"><div><span>R1</span><i style="--gain:100%"></i><strong>+13.07</strong></div><div><span>R2</span><i style="--gain:23.03%"></i><strong>+3.01</strong></div><div><span>R3</span><i style="--gain:2.91%"></i><strong>+0.38</strong></div></div><p>Seven-benchmark mean gain (points).</p></article>
     </div>
-    <div class="headline-results"><div><strong>+21.47<span>pp</span></strong><span>Mean QA accuracy</span></div><div><strong>+9.77<span>points</span></strong><span>Mean classification F1</span></div><p>Qwen3.5-35B-A3B · three rounds<br> Seven benchmarks · reported R-A trajectory</p></div>
     <figure class="paper-comparison" id="benchmark-comparison">
       <div class="comparison-heading"><h3>Benchmark trajectories</h3><a href="assets/benchmark-comparison.pdf" target="_blank" rel="noopener">Open original figure ↗</a></div>
       <div class="comparison-scroll" tabindex="0" role="region" aria-label="Figure 4 benchmark comparisons; scroll horizontally on small screens"><a href="assets/benchmark-comparison.pdf" target="_blank" rel="noopener"><img src="assets/benchmark-comparison.png" width="1584" height="467" alt="Original paper Figure 4: question-answering accuracy, classification F1, validation accuracy, and tree, uniform-allocation and chain strategy trajectories across R0 to R3." loading="lazy"></a></div>
       <figcaption>Figure 4. Accuracy, F1, validation and strategy comparisons. S7 is the equal-weight mean of seven benchmark scores. <span class="scroll-hint">Scroll to compare panels.</span></figcaption>
     </figure>
-    <details class="detail-block" id="experiment-details"><summary>Experiment details and benchmark scores</summary><div class="detail-content"><p>S7 equally weights four accuracy and three classification F1 scores on a 0–100 scale. The main trajectory rises from 30.15 to 46.61. Mean QA accuracy increases from 34.57% to 56.04%; mean F1 increases from 24.27 to 34.03. Gains are computed before rounding.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Round-by-round benchmark table; scroll horizontally on small screens">
+    <details class="detail-block" id="experiment-details"><summary><img class="ui-icon" src="assets/icons/table-16.svg" width="16" height="16" alt="">Experiment details and benchmark scores</summary><div class="detail-content"><p>S7 equally weights four accuracy and three classification F1 scores on a 0–100 scale. The main trajectory rises from 30.15 to 46.61. Mean QA accuracy increases from 34.57% to 56.04%; mean F1 increases from 24.27 to 34.03. Gains are computed before rounding.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Round-by-round benchmark table; scroll horizontally on small screens">
           <table><caption>ECG-RSI main trajectory (R-A)</caption><thead><tr><th scope="col">Benchmark</th><th scope="col">Metric</th><th scope="col">R0</th><th scope="col">R1</th><th scope="col">R2</th><th scope="col">R3</th></tr></thead><tbody>
             <tr><th scope="row">MMMU-ECG</th><td>Accuracy</td><td>42.00</td><td>48.00</td><td>56.00</td><td>57.50</td></tr>
             <tr><th scope="row">CSN</th><td>Accuracy</td><td>30.91</td><td>61.68</td><td>64.86</td><td>67.23</td></tr>
@@ -219,10 +238,10 @@
             <tr class="aggregate"><th scope="row">S7</th><td>Equal-weight mean</td><td>30.15</td><td>43.22</td><td>46.23</td><td>46.61</td></tr>
           </tbody></table>
         </div><p>Interventions are compared from the same parent on a separate development selection set. External benchmarks remain held out from generation and selection. Source: the paper’s main results and “Round-Wise Branch Selection and Data Composition.”</p></div></details>
-    <details class="detail-block" id="method"><summary>Recorded waveform example and full method</summary><div class="detail-content"><p>The appendix PR example requests 300 ms and remeasures 298 ms, with heart rate 74.6 bpm. It lengthens the PQ segment and compensates in the TP segment to preserve the RR interval. These values follow the paper’s automatic measurement convention.</p><figure><a href="assets/case-pr.png" target="_blank" rel="noopener"><img src="assets/case-pr.png" width="1844" height="1060" alt="Recorded PR-prolongation example from the paper" loading="lazy"></a><figcaption>Paper appendix, Case 1. Click to inspect the original and edited ECGs.</figcaption></figure><figure><a href="assets/method.svg" target="_blank" rel="noopener"><img src="assets/method.svg" width="896" height="410" alt="ECG-RSI framework with construction and learner feedback loops" loading="lazy"></a><figcaption>Paper Fig. 1. Construction feedback repairs operators and prompts. Development feedback proposes recipes; a separate development set selects a model from same-parent candidates.</figcaption></figure></div></details>
   </section>
 
-  <section class="container resources-section" id="resources" aria-label="Resources">
+  <section class="container section" id="resources" aria-labelledby="resources-title">
+    <h2 class="section-title" id="resources-title"><img class="ui-icon" src="assets/icons/open_file_folder.svg" width="24" height="24" alt="">Resources and citation</h2>
     <div class="resource-links">
       <a href="https://arxiv.org/pdf/2610.17718"><img class="ui-icon" src="assets/icons/book-16.svg" width="16" height="16" alt="">Paper</a>
       <a href="https://pork-pay.github.io/ECG-RSI/"><img class="ui-icon" src="assets/icons/globe_with_meridians.svg" width="16" height="16" alt="">Project</a>
@@ -230,7 +249,7 @@
       <a href="https://pork-pay.github.io/MedEvo/"><img class="ui-icon" src="assets/icons/link.svg" width="16" height="16" alt="">Related: MedEvo</a>
     </div>
     <p class="availability">Research code, model weights and training data are not released.</p>
-    <details class="detail-block citation" id="cite"><summary>Citation</summary><div class="detail-content"><button class="copy-button" type="button" data-copy="bibtex">Copy BibTeX</button><pre><code id="bibtex">@misc{wang2026ecgrsi,
+    <details class="detail-block citation" id="cite"><summary><img class="ui-icon" src="assets/icons/page_facing_up.svg" width="16" height="16" alt="">Citation</summary><div class="detail-content"><button class="copy-button" type="button" data-copy="bibtex">Copy BibTeX</button><pre><code id="bibtex">@misc{wang2026ecgrsi,
   title = {{ECG-RSI}: Recursive Self-Improvement through Targeted Electrocardiogram Waveform Evolution},
   author = {Wang, Xiaoliang and Chen, Zhuo and Zheng, Chuanyang and Lao, Jiangwei and Wang, Quanbin and Lin, Honglin and Liu, Jiajia and Lu, Zhihong and Jin, Hao and Wang, Jian and Gu, Jinjie and Wu, Lijun},
   year = {2026},

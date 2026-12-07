@@ -8,33 +8,52 @@
 
 <p><strong>Correspondence:</strong> Lijun Wu · <a href="mailto:wlj554215@antgroup.com">wlj554215@antgroup.com</a></p>
 
+<p><strong>ECG-RSI improves ECG reasoning by verifying edited waveforms and targeting the concepts a model gets wrong.</strong></p>
+
 [![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](https://arxiv.org/pdf/2610.17718)
 [![Website](https://img.shields.io/badge/Website-ECG--RSI-625087.svg)](https://pork-pay.github.io/ECG-RSI/)
-[![Demo](https://img.shields.io/badge/Demo-Watch-625087.svg)](#waveform-generation-demo)
 [![GitHub stars](https://img.shields.io/github/stars/pork-pay/ECG-RSI?style=social)](https://github.com/pork-pay/ECG-RSI/stargazers)
-[![Benchmarks](https://img.shields.io/badge/Benchmarks-7-267F70.svg)](#results)
 [![Code status](https://img.shields.io/badge/Code-Being%20prepared-6C757D.svg)](#release-plan)
 
+<p>
+  <a href="#waveform-generation-demo"><img src="assets/icons/clapper.svg" width="16" height="16" align="middle" alt=""> <b>Demo</b></a> &nbsp;·&nbsp;
+  <a href="#how-it-works"><img src="assets/icons/building_construction.svg" width="16" height="16" align="middle" alt=""> <b>Method</b></a> &nbsp;·&nbsp;
+  <a href="#results"><img src="assets/icons/bar_chart.svg" width="16" height="16" align="middle" alt=""> <b>Results</b></a> &nbsp;·&nbsp;
+  <a href="#release-plan"><img src="assets/icons/open_file_folder.svg" width="16" height="16" align="middle" alt=""> <b>Release plan</b></a>
+</p>
+
 </div>
-
-<p align="center">
-  <a href="https://pork-pay.github.io/ECG-RSI/#evolution"><img src="assets/ecg-evolution.gif" width="100%" alt="ECG-RSI: measure PR, preserve R–R and QRS, and evolve waveform-grounded supervision — schematic"></a>
-</p>
-
-<p align="center">
-  <strong>Advancing ECG reasoning through waveform-grounded self-improvement.</strong><br>
-  <a href="https://pork-pay.github.io/ECG-RSI/#evolution">Explore the interactive walkthrough →</a>
-</p>
 
 <span id="waveform-generation-demo"></span>
 
 ## <img src="assets/icons/clapper.svg" width="20" height="20" align="middle" alt=""> Waveform generation demo
 
-ECG-RSI Studio generates a target waveform, refines its generation operator using independent review, and sends the resulting ECG for blind reading from the image alone. The paper's model-evolution pipeline also includes targeted training.
+This ECG-RSI Studio recording shows waveform generation, independent review, operator refinement, and blind reading from the ECG image alone.
 
 <p align="center">
   <img src="assets/waveform-rsi-demo.gif" width="100%" alt="Looping ECG-RSI Studio demo showing waveform generation, independent review, operator refinement, and image-only blind reading.">
 </p>
+
+<span id="how-it-works"></span>
+
+## <img src="assets/icons/building_construction.svg" width="20" height="20" align="middle" alt=""> How ECG-RSI works
+
+1. <img src="assets/icons/test_tube.svg" width="16" height="16" align="middle" alt=""> **Generate and verify examples.** Edit source ECGs and remeasure them to check the target change. Verify that each answer follows from the edited signal. Failed checks guide generator repair.
+2. <img src="assets/icons/dart.svg" width="16" height="16" align="middle" alt=""> **Train on learner weaknesses.** Use development errors to propose training recipes. Train competing candidates from the same parent model.
+3. <img src="assets/icons/ballot_box_with_check.svg" width="16" height="16" align="middle" alt=""> **Select the next learner.** Compare candidates on a separate development set and carry the selected model into the next round.
+
+<img src="assets/icons/microscope.svg" width="16" height="16" align="middle" alt=""> **Independent evaluation.** Held-out ECG benchmarks measure how well the selected models generalize.
+
+<details>
+<summary><img src="assets/icons/film_strip.svg" width="16" height="16" align="middle" alt=""> Animated method walkthrough</summary>
+
+<p align="center">
+  <a href="https://pork-pay.github.io/ECG-RSI/#ecg-demo"><img src="assets/ecg-evolution.gif" width="100%" alt="Schematic walkthrough of waveform construction, learner feedback, candidate selection, and independent evaluation."></a>
+</p>
+
+</details>
+
+[Open the interactive walkthrough →](https://pork-pay.github.io/ECG-RSI/#ecg-demo)
 
 <span id="results"></span>
 
@@ -77,7 +96,7 @@ Related project: [MedEvo](https://pork-pay.github.io/MedEvo/)
 [Icon credits](assets/icons/README.md)
 
 <details>
-<summary>Citation</summary>
+<summary><img src="assets/icons/page_facing_up.svg" width="16" height="16" align="middle" alt=""> Citation</summary>
 
 ```bibtex
 @misc{wang2026ecgrsi,
