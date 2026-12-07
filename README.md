@@ -26,7 +26,7 @@
   <a href="https://pork-pay.github.io/ECG-RSI/#evolution">Explore the interactive walkthrough →</a>
 </p>
 
-## Waveform generation demo
+## <img src="assets/icons/clapper.svg" width="20" height="20" align="middle" alt=""> Waveform generation demo
 
 ECG-RSI Studio generates a target waveform, refines its generation operator using independent review, and sends the resulting ECG for blind reading from the image alone. The paper's model-evolution pipeline also includes targeted training.
 
@@ -34,7 +34,7 @@ ECG-RSI Studio generates a target waveform, refines its generation operator usin
   <img src="assets/waveform-rsi-demo.gif" width="100%" alt="Looping ECG-RSI Studio demo showing waveform generation, independent review, operator refinement, and image-only blind reading.">
 </p>
 
-## Results
+## <img src="assets/icons/bar_chart.svg" width="20" height="20" align="middle" alt=""> Results
 
 **Qwen3.5-35B-A3B · main results on seven external benchmarks · three rounds.**
 Accuracy and multi-label F1 are reported on a 0–100 scale.
@@ -55,7 +55,7 @@ The two means give equal weight to each benchmark within the corresponding task 
 
 [Full results and comparisons →](https://pork-pay.github.io/ECG-RSI/#findings)
 
-## Release plan
+## <img src="assets/icons/open_file_folder.svg" width="20" height="20" align="middle" alt=""> Release plan
 
 | Item | Status |
 |:--|:--|
@@ -67,6 +67,8 @@ The two means give equal weight to each benchmark within the corresponding task 
 | Reproduction scripts | ⏳ Being prepared |
 
 Related project: [MedEvo](https://pork-pay.github.io/MedEvo/)
+
+[Icon credits](assets/icons/README.md)
 
 <details>
 <summary>Citation</summary>

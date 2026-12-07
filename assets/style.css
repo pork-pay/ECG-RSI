@@ -23,6 +23,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 h1, h2, h3, p, figure { margin: 0; }
 h1, h2, h3 { line-height: 1.22; letter-spacing: -.025em; text-wrap: balance; }
 img, svg { max-width: 100%; height: auto; }
+.ui-icon { display: inline-block; width: 1em; height: 1em; margin-inline-end: .38em; vertical-align: -.12em; }
 sup { font-size: .68em; line-height: 0; vertical-align: super; }
 .container, .nav-wrap { width: min(var(--content), calc(100% - 56px)); margin-inline: auto; }
 .skip-link { position: fixed; left: 20px; top: -70px; padding: 8px 15px; background: white; z-index: 30; }
@@ -448,8 +449,10 @@ code { font-family: inherit; }
 .hero .author-note .note-symbol { font-size: 16px; font-weight: 700; line-height: 1; }
 .hero .author-note .note-divider { padding: 0; }
 .hero .thesis, .hero .hero-idea { max-width: 1020px; margin: 21px auto 0; font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1.5; letter-spacing: -.01em; }
-.hero .hero-links { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 34px; margin: 18px auto 0; font-size: 14px; line-height: 1.4; }
-.hero .hero-links a { font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.hero .hero-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px; margin: 18px auto 0; font-size: 14px; line-height: 1.4; }
+.hero .hero-links a { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 7px 13px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: var(--ivory); font-size: inherit; font-weight: 600; }
+.hero .hero-links a:hover { border-color: var(--blue); color: var(--blue); }
+.hero .hero-links .ui-icon { flex: none; width: 16px; height: 16px; margin: 0; }
 @media (max-width: 900px) {
   .hero .institution-identity { flex-direction: column; gap: 9px; padding-inline: 12px; }
   .hero .institution-name { font-size: 14px; text-align: center; }
@@ -471,8 +474,8 @@ code { font-family: inherit; }
   .hero .author-note .note-entry { gap: 4px; }
   .hero .author-note .note-symbol { font-size: 15px; }
   .hero .thesis, .hero .hero-idea { margin-top: 18px; font-size: 15px; line-height: 1.5; }
-  .hero .hero-links { gap: 14px; min-height: 32px; margin-top: 15px; font-size: 13px; }
-  .hero .hero-links a { font-size: 13px; }
+  .hero .hero-links { gap: 7px; margin-top: 15px; }
+  .hero .hero-links a { padding-inline: 10px; font-size: 13px; }
 }
 
 main > section:not(.evolution-section) :is(p, h2, h3, h4, summary) { font-family: "Google Sans Flex", "Helvetica Neue", Helvetica, Arial, sans-serif; }

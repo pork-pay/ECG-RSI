@@ -81,12 +81,16 @@
   <p class="correspondence">Correspondence: Lijun Wu · <a href="mailto:wlj554215@antgroup.com">wlj554215@antgroup.com</a></p>
   </section>
     <p class="hero-idea">Advancing ECG reasoning through waveform-grounded self-improvement.</p>
-    <div class="hero-links"><a href="https://arxiv.org/pdf/2610.17718">Paper ↗</a><a href="https://github.com/pork-pay/ECG-RSI">GitHub ↗</a></div>
+    <div class="hero-links">
+      <a href="https://arxiv.org/pdf/2610.17718"><img class="ui-icon" src="assets/icons/book-16.svg" width="16" height="16" alt="">Paper</a>
+      <a href="#waveform-demo"><img class="ui-icon" src="assets/icons/clapper.svg" width="16" height="16" alt="">Watch demo</a>
+      <a href="https://github.com/pork-pay/ECG-RSI"><img class="ui-icon" src="assets/icons/mark-github-16.svg" width="16" height="16" alt="">GitHub</a>
+    </div>
   </section>
 
   <section class="container evolution-section" id="evolution" aria-label="Animated ECG-RSI mechanism">
     <div class="evolution-demo" id="ecg-demo" data-step="7" data-focus="evaluation">
-      <div class="demo-heading"><div><p class="eyebrow">ECG evidence → targeted supervision</p><h2 id="demo-title">Independent ECG evaluation</h2></div><div class="demo-phase"><span class="scene-kind">Schematic</span><span class="phase-count" id="phase-count">08 / 08</span></div></div>
+      <div class="demo-heading"><div><p class="eyebrow"><img class="ui-icon" src="assets/icons/dart.svg" width="14" height="14" alt="">ECG evidence → targeted supervision</p><h2 id="demo-title">Independent ECG evaluation</h2></div><div class="demo-phase"><span class="scene-kind">Schematic</span><span class="phase-count" id="phase-count">08 / 08</span></div></div>
       <div class="demo-network">
         <div class="signal-workbench">
           <p class="zone-heading">Signal construction / verification</p>
@@ -182,7 +186,7 @@
 
   <section class="container findings-section" id="waveform-demo" aria-labelledby="waveform-demo-title">
     <p class="eyebrow">ECG-RSI Studio · Recorded demonstration</p>
-    <h2 id="waveform-demo-title">Waveform generation RSI</h2>
+    <h2 id="waveform-demo-title"><img class="ui-icon" src="assets/icons/clapper.svg" width="24" height="24" alt="">Waveform generation RSI</h2>
     <p>A 76-second walkthrough of waveform generation, independent review, operator refinement and image-only blind reading. This demo iterates on waveforms and operators; the paper's model-evolution pipeline additionally includes targeted training.</p>
     <video controls playsinline preload="metadata" poster="assets/waveform-rsi-demo-en.jpg" style="display:block;width:100%;height:auto;border-radius:16px;margin:24px 0;background:#f5f6fc" aria-label="English waveform generation RSI demonstration">
       <source src="assets/waveform-rsi-demo-en.mp4" type="video/mp4">
@@ -192,10 +196,10 @@
   </section>
 
   <section class="container findings-section" id="findings" aria-labelledby="findings-title">
-    <h2 id="findings-title">Teaching choices and transfer</h2>
+    <h2 id="findings-title"><img class="ui-icon" src="assets/icons/bar_chart.svg" width="24" height="24" alt="">Teaching choices and transfer</h2>
     <div class="insights">
-      <article class="teaching-insight"><h3>The preferred intervention changes.</h3><div class="teaching-path"><div><span>R1</span><strong>Reinforce</strong></div><i aria-hidden="true">→</i><div><span>R2</span><strong>Contrast</strong></div><i aria-hidden="true">→</i><div><span>R3</span><strong>Contrast</strong></div></div><p>Development feedback proposes interventions; separate selection compares their utility.</p></article>
-      <article class="transfer-insight"><h3>External gains diminish.</h3><div class="gain-bars" aria-label="Successive external S7 gains: R1 13.07, R2 3.01, R3 0.38 points"><div><span>R1</span><i style="--gain:100%"></i><strong>+13.07</strong></div><div><span>R2</span><i style="--gain:23.03%"></i><strong>+3.01</strong></div><div><span>R3</span><i style="--gain:2.91%"></i><strong>+0.38</strong></div></div><p>Seven-benchmark mean gain (points).</p></article>
+      <article class="teaching-insight"><h3><img class="ui-icon" src="assets/icons/pencil2.svg" width="18" height="18" alt="">The preferred intervention changes.</h3><div class="teaching-path"><div><span>R1</span><strong>Reinforce</strong></div><i aria-hidden="true">→</i><div><span>R2</span><strong>Contrast</strong></div><i aria-hidden="true">→</i><div><span>R3</span><strong>Contrast</strong></div></div><p>Development feedback proposes interventions; separate selection compares their utility.</p></article>
+      <article class="transfer-insight"><h3><img class="ui-icon" src="assets/icons/microscope.svg" width="18" height="18" alt="">External gains diminish.</h3><div class="gain-bars" aria-label="Successive external S7 gains: R1 13.07, R2 3.01, R3 0.38 points"><div><span>R1</span><i style="--gain:100%"></i><strong>+13.07</strong></div><div><span>R2</span><i style="--gain:23.03%"></i><strong>+3.01</strong></div><div><span>R3</span><i style="--gain:2.91%"></i><strong>+0.38</strong></div></div><p>Seven-benchmark mean gain (points).</p></article>
     </div>
     <div class="headline-results"><div><strong>+21.47<span>pp</span></strong><span>Mean QA accuracy</span></div><div><strong>+9.77<span>points</span></strong><span>Mean classification F1</span></div><p>Qwen3.5-35B-A3B · three rounds<br> Seven benchmarks · reported R-A trajectory</p></div>
     <figure class="paper-comparison" id="benchmark-comparison">
@@ -219,7 +223,12 @@
   </section>
 
   <section class="container resources-section" id="resources" aria-label="Resources">
-    <div class="resource-links"><a href="https://arxiv.org/pdf/2610.17718">Paper ↗</a><a href="https://pork-pay.github.io/ECG-RSI/">Project ↗</a><a href="https://github.com/pork-pay/ECG-RSI">GitHub ↗</a><a href="https://pork-pay.github.io/MedEvo/">Related: MedEvo ↗</a></div>
+    <div class="resource-links">
+      <a href="https://arxiv.org/pdf/2610.17718"><img class="ui-icon" src="assets/icons/book-16.svg" width="16" height="16" alt="">Paper</a>
+      <a href="https://pork-pay.github.io/ECG-RSI/"><img class="ui-icon" src="assets/icons/globe_with_meridians.svg" width="16" height="16" alt="">Project</a>
+      <a href="https://github.com/pork-pay/ECG-RSI"><img class="ui-icon" src="assets/icons/mark-github-16.svg" width="16" height="16" alt="">GitHub</a>
+      <a href="https://pork-pay.github.io/MedEvo/"><img class="ui-icon" src="assets/icons/link.svg" width="16" height="16" alt="">Related: MedEvo</a>
+    </div>
     <p class="availability">Research code, model weights and training data are not released.</p>
     <details class="detail-block citation" id="cite"><summary>Citation</summary><div class="detail-content"><button class="copy-button" type="button" data-copy="bibtex">Copy BibTeX</button><pre><code id="bibtex">@misc{wang2026ecgrsi,
   title = {{ECG-RSI}: Recursive Self-Improvement through Targeted Electrocardiogram Waveform Evolution},
@@ -233,7 +242,7 @@
 }</code></pre><p id="copy-status" role="status" aria-live="polite"></p></div></details>
   </section>
 </main>
-<footer class="container site-footer"><span>ECG-RSI · 2026</span><a href="#top">Back to top ↑</a></footer>
+<footer class="container site-footer"><span>ECG-RSI · 2026 · <a href="https://github.com/pork-pay/ECG-RSI/blob/main/assets/icons/README.md">Icon credits</a></span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
 
