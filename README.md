@@ -10,6 +10,7 @@
 
 [![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](https://arxiv.org/pdf/2610.17718)
 [![Website](https://img.shields.io/badge/Website-ECG--RSI-625087.svg)](https://pork-pay.github.io/ECG-RSI/)
+[![Demo](https://img.shields.io/badge/Demo-Watch-625087.svg)](#waveform-generation-demo)
 [![GitHub stars](https://img.shields.io/github/stars/pork-pay/ECG-RSI?style=social)](https://github.com/pork-pay/ECG-RSI/stargazers)
 [![Benchmarks](https://img.shields.io/badge/Benchmarks-7-267F70.svg)](#results)
 [![Code status](https://img.shields.io/badge/Code-Being%20prepared-6C757D.svg)](#release-plan)
@@ -27,11 +28,20 @@
 
 ## Waveform generation demo
 
-[![Watch the English waveform generation demo](assets/waveform-rsi-demo-en.jpg)](https://pork-pay.github.io/ECG-RSI/#waveform-demo)
+ECG-RSI Studio generates a target waveform, refines its generation operator using independent review, and sends the resulting ECG for blind reading from the image alone. The paper's model-evolution pipeline also includes targeted training.
 
-[Watch the demo](https://pork-pay.github.io/ECG-RSI/#waveform-demo) · [Download MP4](https://pork-pay.github.io/ECG-RSI/assets/waveform-rsi-demo-en.mp4) · English · 76 seconds · 1080p
+<p align="center">
+  <a href="https://pork-pay.github.io/ECG-RSI/#waveform-demo"><img src="assets/waveform-rsi-demo-preview.gif" width="100%" alt="Waveform generation demo preview: source ECG, reviewer feedback, operator refinement, and blind reading. Watch the full video on the project page."></a>
+</p>
 
-ECG-RSI Studio demonstrates waveform generation, independent review, operator refinement and image-only blind reading. It refines waveforms and operators; the paper's model-evolution pipeline additionally includes targeted training.
+<details>
+<summary><strong>Play the full demo on GitHub</strong> (76 seconds)</summary>
+
+https://github.com/user-attachments/assets/b7270973-e00c-4535-ba01-3fee8daef2d8
+
+</details>
+
+[Watch on the project page](https://pork-pay.github.io/ECG-RSI/#waveform-demo) · [Download MP4](https://pork-pay.github.io/ECG-RSI/assets/waveform-rsi-demo-en.mp4) · English captions · 1080p
 
 ## Results
 
