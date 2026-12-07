@@ -26,6 +26,8 @@
   <a href="https://pork-pay.github.io/ECG-RSI/#evolution">Explore the interactive walkthrough →</a>
 </p>
 
+<span id="waveform-generation-demo"></span>
+
 ## <img src="assets/icons/clapper.svg" width="20" height="20" align="middle" alt=""> Waveform generation demo
 
 ECG-RSI Studio generates a target waveform, refines its generation operator using independent review, and sends the resulting ECG for blind reading from the image alone. The paper's model-evolution pipeline also includes targeted training.
@@ -33,6 +35,8 @@ ECG-RSI Studio generates a target waveform, refines its generation operator usin
 <p align="center">
   <img src="assets/waveform-rsi-demo.gif" width="100%" alt="Looping ECG-RSI Studio demo showing waveform generation, independent review, operator refinement, and image-only blind reading.">
 </p>
+
+<span id="results"></span>
 
 ## <img src="assets/icons/bar_chart.svg" width="20" height="20" align="middle" alt=""> Results
 
@@ -54,6 +58,8 @@ Accuracy and multi-label F1 are reported on a 0–100 scale.
 The two means give equal weight to each benchmark within the corresponding task group. CSN denotes Chapman–Shaoxing–Ningbo; G12EC denotes the Georgia 12-Lead ECG Challenge Database.
 
 [Full results and comparisons →](https://pork-pay.github.io/ECG-RSI/#findings)
+
+<span id="release-plan"></span>
 
 ## <img src="assets/icons/open_file_folder.svg" width="20" height="20" align="middle" alt=""> Release plan
 
